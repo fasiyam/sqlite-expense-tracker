@@ -33,6 +33,7 @@ def main():
         choice = int(input(">> "))
 
         if choice == 6:
+            con.close()
             break
         elif choice == 1:
             add_expense(con)
