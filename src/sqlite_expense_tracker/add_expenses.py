@@ -1,27 +1,22 @@
-import sqlite3
-from pathlib import Path
 
-db_path = Path("./expenses.db")
+def store_data_to_db(con, expense: tuple):
+    cursor = con.cursor()
 
-
-def store_data_to_db(expense: tuple):
-    with sqlite3.connect(db_path) as con:
-        cursor = con.cursor()
-
-        cursor.execute("INSERT INTO expenses (amount, category, item) VALUES (?, ?, ?)", expense)
-        con.commit()
+    cursor.execute("INSERT INTO expenses (amount, category, item) VALUES (?, ?, ?)", expense)
+    con.commit()
 
 
-while True:
-    amount = int(input("Enter amount > "))
-    category = input("Enter category > ")
-    item = input("Enter item name > ")
+def add_expense(con):
+    while True:
+        amount = int(input("Enter amount > "))
+        category = input("Enter category > ")
+        item = input("Enter item name > ")
 
-    result = (amount, category, item)
+        result = (amount, category, item)
 
-    store_data_to_db(result)
+        store_data_to_db(con, result)
 
-    choice = input("Want to add more entry (y/n) >> ")
-    if choice not in ('y', "yes"):
-        break
+        choice = input("Want to add more entry (y/n) >> ")
+        if choice not in ('y', "yes"):
+            break
 
