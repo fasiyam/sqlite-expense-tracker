@@ -89,17 +89,15 @@ Here are your search options
             text = input("First find the entry you want to delete (enter keyword) >> ")
             search_result = search_entry(con, text)
 
-            show_result(search_result)
-
-            delete_choice = int(input("Enter entry ID to delete >> "))
-
             if len(search_result) != 0:
+                show_result(search_result)
+                delete_choice = int(input("Enter entry ID to delete >> "))
                 delete_entry(con, delete_choice)
             else:
                 print("No matching entry found")
 
         elif choice == 5:
-            export_sqlite3_csv(con, db_path)
+            export_sqlite3_csv(con)
 
         else:
             print("Invalid input!!")
