@@ -6,6 +6,7 @@ from search_expenses import list_all_expenses, search_entry
 from update_expenses import update_expenes
 from show_results import show_result
 from delete_expenses import delete_entry
+from export_to_csv import export_sqlite3_csv
 
 db_path = Path("./expenses.db")
 needs_db = not db_path.exists() or db_path.stat().st_size == 0
@@ -25,12 +26,13 @@ def main():
     2. Search expenses
     3. Update expenses
     4. Delete expenses     
-    5. Exit
+    5. Export to CSV
+    6. Exit
     """)
 
         choice = int(input(">> "))
 
-        if choice == 5:
+        if choice == 6:
             break
         elif choice == 1:
             add_expense(con)
@@ -94,6 +96,9 @@ Here are your search options
                 delete_entry(con, delete_choice)
             else:
                 print("No matching entry found")
+
+        elif choice == 5:
+            export_sqlite3_csv(con, db_path)
 
         else:
             print("Invalid input!!")
